@@ -1,0 +1,19 @@
+#include<iostream>
+#include<string>
+using namespace std;
+void permutation(string ans,string original){
+    if(original == ""){
+        cout<<ans<<endl;
+        return;
+    }
+    for(int i=0;i<original.length();i++){
+        char ch = original[i];
+        string right = original.substr(0,i);
+        string left = original.substr(i+1);
+        permutation(ans+ch,right+left);
+    }
+}
+int main(){
+    string str = "ab";
+    permutation("",str);
+}
